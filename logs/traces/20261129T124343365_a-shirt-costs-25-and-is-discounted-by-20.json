@@ -1,0 +1,233 @@
+{
+  "question": "A shirt costs $25 and is discounted by 20%. What is the sale price?",
+  "models": {
+    "main": "openai/gpt-oss-120b",
+    "resolver": "qwen/qwen3.8-27b",
+    "provider": "groq"
+  },
+  "elapsed_s": 3.95,
+  "response": {
+    "answer": "$20.00",
+    "status": "success",
+    "reasoning_visible_to_user": "A 20% discount on $25 is $5, so the sale price is $20.00.",
+    "metadata": {
+      "plan": "1. Set price = 25 2. Compute discount_amount = price * 20 / 100 3. Compute sale_price = price - discount_amount 4. Check sale_price is non\u2011negative and format as a monetary value | Assumptions: Discount is applied to the listed price, sale price = price\u202f\u00d7\u202f(1\u202f-\u202fdiscount/100)",
+      "checks": [
+        {
+          "check_name": "calculations_recomputed",
+          "passed": true,
+          "details": "All 2 calculations verified in Python"
+        },
+        {
+          "check_name": "answer_format_and_constraints",
+          "passed": true,
+          "details": "final_value 20 is a valid money"
+        },
+        {
+          "check_name": "answer_traceable_to_calculations",
+          "passed": true,
+          "details": "final_value comes from the calculations and matches the answer text"
+        },
+        {
+          "check_name": "explanation_is_concise",
+          "passed": true,
+          "details": "Short explanation with no raw chain-of-thought"
+        },
+        {
+          "check_name": "independent_resolve",
+          "passed": true,
+          "details": "Independent solver agrees ($20; compared in code)"
+        },
+        {
+          "check_name": "llm_verifier_review",
+          "passed": true,
+          "details": "Approved by verifier"
+        }
+      ],
+      "retries": 0
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "temperature": 0.0,
+      "feedback_in": "",
+      "plan": {
+        "restated_question": "What is the sale price of a $25 shirt after a 20% discount?",
+        "quantities": [
+          "shirt price = 25",
+          "discount = 20%"
+        ],
+        "assumptions": [
+          "Discount is applied to the listed price, sale price = price\u202f\u00d7\u202f(1\u202f-\u202fdiscount/100)"
+        ],
+        "ambiguities": [],
+        "answer_type": "money",
+        "steps": [
+          "Set price = 25",
+          "Compute discount_amount = price * 20 / 100",
+          "Compute sale_price = price - discount_amount",
+          "Check sale_price is non\u2011negative and format as a monetary value"
+        ]
+      },
+      "execution": {
+        "step_results": [
+          {
+            "step": "Set price = 25",
+            "result": "price = 25"
+          },
+          {
+            "step": "Compute discount_amount = price * 20 / 100",
+            "result": "discount_amount = 5"
+          },
+          {
+            "step": "Compute sale_price = price - discount_amount",
+            "result": "sale_price = 20"
+          },
+          {
+            "step": "Check sale_price is non\u2011negative and format as a monetary value",
+            "result": "sale_price is non\u2011negative, formatted as $20.00"
+          }
+        ],
+        "calculations": [
+          {
+            "description": "discount amount",
+            "expr": "25 * 20 / 100",
+            "result": 5
+          },
+          {
+            "description": "sale price",
+            "expr": "25 - 5",
+            "result": 20
+          }
+        ],
+        "final_value": 20,
+        "final_answer": "$20.00",
+        "user_explanation": "A 20% discount on $25 is $5, so the sale price is $20.00."
+      },
+      "independent_solution": {
+        "brief_reasoning": "A 20% discount on $25 is $5. The sale price is $25 - $5 = $20.",
+        "final_value": 20,
+        "final_answer": "$20"
+      },
+      "critique": {
+        "approved": true,
+        "answers_the_question": true,
+        "consistent_with_steps": true,
+        "independent_answer_equivalent": true,
+        "issues": []
+      },
+      "checks": [
+        {
+          "check_name": "calculations_recomputed",
+          "passed": true,
+          "details": "All 2 calculations verified in Python"
+        },
+        {
+          "check_name": "answer_format_and_constraints",
+          "passed": true,
+          "details": "final_value 20 is a valid money"
+        },
+        {
+          "check_name": "answer_traceable_to_calculations",
+          "passed": true,
+          "details": "final_value comes from the calculations and matches the answer text"
+        },
+        {
+          "check_name": "explanation_is_concise",
+          "passed": true,
+          "details": "Short explanation with no raw chain-of-thought"
+        },
+        {
+          "check_name": "independent_resolve",
+          "passed": true,
+          "details": "Independent solver agrees ($20; compared in code)"
+        },
+        {
+          "check_name": "llm_verifier_review",
+          "passed": true,
+          "details": "Approved by verifier"
+        }
+      ],
+      "error": null,
+      "llm_calls": [
+        {
+          "role": "planner",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"restated_question\":\"What is the sale price of a $25 shirt after a 20% discount?\",\"quantities\":[\"shirt price = 25\",\"discount = 20%\"],\"assumptions\":[\"Discount is applied to the listed price, sale price = price\u202f\u00d7\u202f(1\u202f-\u202fdiscount/100)\"],\"ambiguities\":[],\"answer_type\":\"money\",\"steps\":[\"Set price = 25\",\"Compute discount_amount = price * 20 / 100\",\"Compute sale_price = price - discount_amount\",\"Check sale_price is non\u2011negative and format as a monetary value\"]}",
+          "hidden_reasoning": "We need to produce JSON with required keys. Restated question: compute sale price after 20% discount on $25. Quantities: \"shirt price $25\", \"discount 20%\". Assumptions: discount applied to price, resulting price = price * (1 - 0.20). Ambiguities: none. Answer_type: money. Steps: parse price, compute discount amount = price * 20/100, subtract from price, maybe format as money, check non-negative.\n\nNeed to include calculator functions: use arithmetic. Steps must be 3-7 short imperative steps, include check.\n\nLet's craft JSON compact.\n\n",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.107299412,
+            "prompt_tokens": 1229,
+            "prompt_time": 0.122112181,
+            "completion_tokens": 262,
+            "completion_time": 0.544119187,
+            "total_tokens": 1491,
+            "total_time": 0.666231368,
+            "completion_tokens_details": {
+              "reasoning_tokens": 131
+            }
+          }
+        },
+        {
+          "role": "executor",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"step_results\":[{\"step\":\"Set price = 25\",\"result\":\"price = 25\"},{\"step\":\"Compute discount_amount = price * 20 / 100\",\"result\":\"discount_amount = 5\"},{\"step\":\"Compute sale_price = price - discount_amount\",\"result\":\"sale_price = 20\"},{\"step\":\"Check sale_price is non\u2011negative and format as a monetary value\",\"result\":\"sale_price is non\u2011negative, formatted as $20.00\"}],\"calculations\":[{\"description\":\"discount amount\",\"expr\":\"25 * 20 / 100\",\"result\":5},{\"description\":\"sale price\",\"expr\":\"25 - 5\",\"result\":20}],\"final_value\":20,\"final_answer\":\"$20.00\",\"user_explanation\":\"A 20% discount on $25 is $5, so the sale price is $20.00.\"}",
+          "hidden_reasoning": "We need to follow plan, produce JSON with keys: step_results, calculations, final_value, final_answer, user_explanation.\n\nCompute discount_amount = 25 * 20 / 100 = 5. Sale_price = 25 - 5 = 20.\n\nfinal_value should be number 20 (currency main unit). final_answer should include $ sign? The instruction: \"final_answer\": the short answer a user should read, with units (e.g. \"3 hours 35 minutes\") For money, include \"$20.00\". Probably include \"$20.00\". user_explanation: \"A 20% discount on $25 is $5, so the sale price is $20.00.\"\n\nNow step_results list each step with result.\n\nStep 1: Set price = 25 -> result \"price = 25\"\nStep 2: Compute discount_amount = price * 20 / 100 -> result \"discount_amount = 5\"\nStep 3: Compute sale_price = price - discount_amount -> result \"sale_price = 20\"\nStep 4: Check sale_price is non\u2011negative and format as a monetary value -> result \"sale_price is non\u2011negative, formatted as $20.00\"\n\ncalculations: each with description, expr, result.\n\ndesc1: \"discount amount\" expr \"25 * 20 / 100\" result 5\ndesc2: \"sale price\" expr \"25 - 5\" result 20\n\nMake sure JSON compact (no spaces? but can have spaces). Provide as one line? Probably fine.\n\nLet's craft JSON.\n\n",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.222895473,
+            "prompt_tokens": 1624,
+            "prompt_time": 0.074529693,
+            "completion_tokens": 508,
+            "completion_time": 1.097653303,
+            "total_tokens": 2132,
+            "total_time": 1.172182996,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 325
+            }
+          }
+        },
+        {
+          "role": "resolver",
+          "model": "qwen/qwen3.8-27b",
+          "raw_output": "{\"brief_reasoning\": \"A 20% discount on $25 is $5. The sale price is $25 - $5 = $20.\", \"final_value\": 20, \"final_answer\": \"$20\"}",
+          "hidden_reasoning": null,
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.076018133,
+            "prompt_tokens": 541,
+            "prompt_time": 0.037371326,
+            "completion_tokens": 52,
+            "completion_time": 0.106940247,
+            "total_tokens": 593,
+            "total_time": 0.144311573
+          }
+        },
+        {
+          "role": "critic",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"approved\":true,\"answers_the_question\":true,\"consistent_with_steps\":true,\"independent_answer_equivalent\":true,\"issues\":[]}",
+          "hidden_reasoning": "We need to evaluate according to criteria.\n\nQuestion: \"A shirt costs $25 and is discounted by 20%. What is the sale price?\" Answer should be $20.00.\n\nPlan assumptions: correct.\n\nProposed solution: final_answer \"$20.00\". step results consistent, calculations recomputed OK.\n\nIndependent solver's answer: final_value 20, final_answer \"$20\". Equivalent to \"$20.00\". Yes.\n\nCheck criteria:\n\n1. Does final_answer answer exactly what was asked (right quantity, right units)? Yes, sale price $20.00.\n\n2. Consistent with step results and recomputed calculations? Yes.\n\n3. Are assumptions reasonable? Yes.\n\n4. Does user_explanation agree with answer, short (max 2 sentences, no raw thinking)? Explanation: \"A 20% discount on $25 is $5, so the sale price is $20.00.\" That's one sentence? Actually two clauses but it's one sentence. It's fine, short, no raw thinking.\n\n5. Independent solver's answer same? Yes, \"$20\" vs \"$20.00\" equivalent.\n\nThus approved true, all flags true.\n\nReturn JSON with no issues.\n\n",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.146904045,
+            "prompt_tokens": 1076,
+            "prompt_time": 0.053607745,
+            "completion_tokens": 281,
+            "completion_time": 0.579617339,
+            "total_tokens": 1357,
+            "total_time": 0.633225084,
+            "completion_tokens_details": {
+              "reasoning_tokens": 240
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

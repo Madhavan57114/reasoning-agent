@@ -1,0 +1,226 @@
+{
+  "question": "A car travels 150 km in 2.5 hours. What is its average speed in km/h?",
+  "models": {
+    "main": "openai/gpt-oss-120b",
+    "resolver": "qwen/qwen3.8-27b",
+    "provider": "groq"
+  },
+  "elapsed_s": 3.16,
+  "response": {
+    "answer": "60 km/h",
+    "status": "success",
+    "reasoning_visible_to_user": "150 km divided by 2.5 h equals 60 km/h.",
+    "metadata": {
+      "plan": "1. Set distance = 150 2. Set time = 2.5 3. Compute speed = distance / time using calculator 4. Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)",
+      "checks": [
+        {
+          "check_name": "calculations_recomputed",
+          "passed": true,
+          "details": "All 1 calculations verified in Python"
+        },
+        {
+          "check_name": "answer_format_and_constraints",
+          "passed": true,
+          "details": "final_value 60 is a valid number"
+        },
+        {
+          "check_name": "answer_traceable_to_calculations",
+          "passed": true,
+          "details": "final_value comes from the calculations and matches the answer text"
+        },
+        {
+          "check_name": "explanation_is_concise",
+          "passed": true,
+          "details": "Short explanation with no raw chain-of-thought"
+        },
+        {
+          "check_name": "independent_resolve",
+          "passed": true,
+          "details": "Independent solver agrees (60 km/h; compared in code)"
+        },
+        {
+          "check_name": "llm_verifier_review",
+          "passed": true,
+          "details": "Approved by verifier"
+        }
+      ],
+      "retries": 0
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "temperature": 0.0,
+      "feedback_in": "",
+      "plan": {
+        "restated_question": "What is the average speed in km/h given a distance of 150 km traveled in 2.5 hours?",
+        "quantities": [
+          "distance = 150 km",
+          "time = 2.5 hours"
+        ],
+        "assumptions": [],
+        "ambiguities": [],
+        "answer_type": "number",
+        "steps": [
+          "Set distance = 150",
+          "Set time = 2.5",
+          "Compute speed = distance / time using calculator",
+          "Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)"
+        ]
+      },
+      "execution": {
+        "step_results": [
+          {
+            "step": "Set distance = 150",
+            "result": "distance = 150"
+          },
+          {
+            "step": "Set time = 2.5",
+            "result": "time = 2.5"
+          },
+          {
+            "step": "Compute speed = distance / time using calculator",
+            "result": "speed = 60"
+          },
+          {
+            "step": "Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)",
+            "result": "speed is valid"
+          }
+        ],
+        "calculations": [
+          {
+            "description": "average speed",
+            "expr": "150 / 2.5",
+            "result": 60
+          }
+        ],
+        "final_value": 60,
+        "final_answer": "60 km/h",
+        "user_explanation": "150 km divided by 2.5 h equals 60 km/h."
+      },
+      "independent_solution": {
+        "brief_reasoning": "Average speed is calculated by dividing the total distance by the total time. 150 km / 2.5 hours = 60 km/h.",
+        "final_value": 60,
+        "final_answer": "60 km/h"
+      },
+      "critique": {
+        "approved": true,
+        "answers_the_question": true,
+        "consistent_with_steps": true,
+        "independent_answer_equivalent": true,
+        "issues": []
+      },
+      "checks": [
+        {
+          "check_name": "calculations_recomputed",
+          "passed": true,
+          "details": "All 1 calculations verified in Python"
+        },
+        {
+          "check_name": "answer_format_and_constraints",
+          "passed": true,
+          "details": "final_value 60 is a valid number"
+        },
+        {
+          "check_name": "answer_traceable_to_calculations",
+          "passed": true,
+          "details": "final_value comes from the calculations and matches the answer text"
+        },
+        {
+          "check_name": "explanation_is_concise",
+          "passed": true,
+          "details": "Short explanation with no raw chain-of-thought"
+        },
+        {
+          "check_name": "independent_resolve",
+          "passed": true,
+          "details": "Independent solver agrees (60 km/h; compared in code)"
+        },
+        {
+          "check_name": "llm_verifier_review",
+          "passed": true,
+          "details": "Approved by verifier"
+        }
+      ],
+      "error": null,
+      "llm_calls": [
+        {
+          "role": "planner",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"restated_question\":\"What is the average speed in km/h given a distance of 150 km traveled in 2.5 hours?\",\"quantities\":[\"distance = 150 km\",\"time = 2.5 hours\"],\"assumptions\":[],\"ambiguities\":[],\"answer_type\":\"number\",\"steps\":[\"Set distance = 150\",\"Set time = 2.5\",\"Compute speed = distance / time using calculator\",\"Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)\"]}",
+          "hidden_reasoning": "We need to produce JSON with required keys. Restated question: average speed km/h. Quantities: distance 150 km, time 2.5 hours. Assumptions: none ambiguous. Answer_type: number (speed). Steps: parse distance, parse time, compute speed = distance / time, maybe check non-negative, maybe convert if needed. Use calculator: division. Provide steps with explicit mention of quantities.\n\nMake compact JSON (no spaces? but can have spaces). Ensure valid JSON.\n\nLet's craft:\n\n{\n \"restated_question\":\"What is the average speed in km/h given a distance of 150 km traveled in 2.5 hours?\",\n \"quantities\":[\"distance = 150 km\",\"time = 2.5 hours\"],\n \"assumptions\":[],\n \"ambiguities\":[],\n \"answer_type\":\"number\",\n \"steps\":[\n   \"Set distance = 150\",\n   \"Set time = 2.5\",\n   \"Compute speed = distance / time using calculator\",\n   \"Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)\"\n ]\n}\n\nMake sure JSON compact.",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.032268087,
+            "prompt_tokens": 1233,
+            "prompt_time": 0.017646758,
+            "completion_tokens": 348,
+            "completion_time": 0.734230511,
+            "total_tokens": 1581,
+            "total_time": 0.751877269,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 231
+            }
+          }
+        },
+        {
+          "role": "executor",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"step_results\":[{\"step\":\"Set distance = 150\",\"result\":\"distance = 150\"},{\"step\":\"Set time = 2.5\",\"result\":\"time = 2.5\"},{\"step\":\"Compute speed = distance / time using calculator\",\"result\":\"speed = 60\"},{\"step\":\"Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)\",\"result\":\"speed is valid\"}],\"calculations\":[{\"description\":\"average speed\",\"expr\":\"150 / 2.5\",\"result\":60}],\"final_value\":60,\"final_answer\":\"60 km/h\",\"user_explanation\":\"150 km divided by 2.5 h equals 60 km/h.\"}",
+          "hidden_reasoning": "We need to follow plan: compute speed = 150 / 2.5 = 60 km/h. Provide JSON with required keys: step_results, calculations, final_value, final_answer, user_explanation.\n\nstep_results list each step with result.\n\ncalculations list each arithmetic expression.\n\nfinal_value is number 60.\n\nfinal_answer: \"60 km/h\"\n\nuser_explanation: \"150 km divided by 2.5 h gives 60 km/h.\"\n\nMake sure JSON compact (no spaces? but can have spaces). Must be valid.\n\nLet's construct.\n\nstep_results:\n- step \"Set distance = 150\", result \"distance = 150\"\n- step \"Set time = 2.5\", result \"time = 2.5\"\n- step \"Compute speed = distance / time using calculator\", result \"speed = 60\"\n- step \"Check speed is non\u2011negative and reasonable (e.g., less than 1000 km/h)\", result \"speed is valid\"\n\ncalculations:\n- description \"average speed\", expr \"150 / 2.5\", result 60\n\nfinal_value: 60\n\nfinal_answer: \"60 km/h\"\n\nuser_explanation: \"150 km divided by 2.5 h equals 60 km/h.\"\n\nMake sure JSON keys exactly as required.\n\nReturn JSON object.\n\n",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.115988533,
+            "prompt_tokens": 1593,
+            "prompt_time": 0.061909965,
+            "completion_tokens": 420,
+            "completion_time": 0.871652175,
+            "total_tokens": 2013,
+            "total_time": 0.93356214,
+            "completion_tokens_details": {
+              "reasoning_tokens": 269
+            }
+          }
+        },
+        {
+          "role": "resolver",
+          "model": "qwen/qwen3.8-27b",
+          "raw_output": "{\"brief_reasoning\": \"Average speed is calculated by dividing the total distance by the total time. 150 km / 2.5 hours = 60 km/h.\", \"final_value\": 60, \"final_answer\": \"60 km/h\"}",
+          "hidden_reasoning": null,
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.073417775,
+            "prompt_tokens": 525,
+            "prompt_time": 0.057930695,
+            "completion_tokens": 57,
+            "completion_time": 0.17975142,
+            "total_tokens": 582,
+            "total_time": 0.237682115
+          }
+        },
+        {
+          "role": "critic",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"approved\":true,\"answers_the_question\":true,\"consistent_with_steps\":true,\"independent_answer_equivalent\":true,\"issues\":[]}",
+          "hidden_reasoning": "We need to evaluate according to criteria.\n\nQuestion: average speed km/h. Proposed final answer \"60 km/h\". That's correct: 150/2.5 = 60 km/h.\n\nCheck step results consistent: yes.\n\nAssumptions: none, fine.\n\nUser_explanation: \"150 km divided by 2.5 h equals 60 km/h.\" It's short, matches answer.\n\nIndependent solver answer same: yes.\n\nThus all good. So approved true, answers_the_question true, consistent_with_steps true, independent_answer_equivalent true, issues [].\n\nReturn compact JSON.",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.070938116,
+            "prompt_tokens": 1000,
+            "prompt_time": 0.042438788,
+            "completion_tokens": 155,
+            "completion_time": 0.323366185,
+            "total_tokens": 1155,
+            "total_time": 0.365804973,
+            "completion_tokens_details": {
+              "reasoning_tokens": 118
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

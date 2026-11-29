@@ -1,0 +1,246 @@
+{
+  "question": "A straight fence is 100 metres long with a post at each end and a post every 10 metres. How many posts are there?",
+  "models": {
+    "main": "openai/gpt-oss-120b",
+    "resolver": "qwen/qwen3.8-27b",
+    "provider": "groq"
+  },
+  "elapsed_s": 3.66,
+  "response": {
+    "answer": "11 posts",
+    "status": "success",
+    "reasoning_visible_to_user": "Posts at 0,\u202f10,\u202f20,\u202f\u2026\u202f100\u202fm give 11 total posts.",
+    "metadata": {
+      "plan": "1. Set length = 100 and spacing = 10 2. Compute intervals = length // spacing using integer division 3. Compute total_posts = intervals + 1 4. Check total_posts is a non\u2011negative integer and that (total_posts\u20111)*spacing equals length | Assumptions: Posts are placed at positions 0\u202fm, 10\u202fm, \u2026, 100\u202fm inclusive; Spacing divides the length exactly",
+      "checks": [
+        {
+          "check_name": "calculations_recomputed",
+          "passed": true,
+          "details": "All 3 calculations verified in Python"
+        },
+        {
+          "check_name": "answer_format_and_constraints",
+          "passed": true,
+          "details": "final_value 11 is a valid count"
+        },
+        {
+          "check_name": "answer_traceable_to_calculations",
+          "passed": true,
+          "details": "final_value comes from the calculations and matches the answer text"
+        },
+        {
+          "check_name": "explanation_is_concise",
+          "passed": true,
+          "details": "Short explanation with no raw chain-of-thought"
+        },
+        {
+          "check_name": "independent_resolve",
+          "passed": true,
+          "details": "Independent solver agrees (11 posts; compared in code)"
+        },
+        {
+          "check_name": "llm_verifier_review",
+          "passed": true,
+          "details": "Approved by verifier"
+        }
+      ],
+      "retries": 0
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "temperature": 0.0,
+      "feedback_in": "",
+      "plan": {
+        "restated_question": "How many fence posts are there on a 100\u2011metre fence with a post at each end and every 10 metres?",
+        "quantities": [
+          "fence length = 100 metres",
+          "post spacing = 10 metres",
+          "posts at both ends"
+        ],
+        "assumptions": [
+          "Posts are placed at positions 0\u202fm, 10\u202fm, \u2026, 100\u202fm inclusive",
+          "Spacing divides the length exactly"
+        ],
+        "ambiguities": [],
+        "answer_type": "count",
+        "steps": [
+          "Set length = 100 and spacing = 10",
+          "Compute intervals = length // spacing using integer division",
+          "Compute total_posts = intervals + 1",
+          "Check total_posts is a non\u2011negative integer and that (total_posts\u20111)*spacing equals length"
+        ]
+      },
+      "execution": {
+        "step_results": [
+          {
+            "step": "Set length = 100 and spacing = 10",
+            "result": "length=100, spacing=10"
+          },
+          {
+            "step": "Compute intervals = length // spacing using integer division",
+            "result": "10"
+          },
+          {
+            "step": "Compute total_posts = intervals + 1",
+            "result": "11"
+          },
+          {
+            "step": "Check total_posts is a non\u2011negative integer and that (total_posts\u20111)*spacing equals length",
+            "result": "True"
+          }
+        ],
+        "calculations": [
+          {
+            "description": "intervals",
+            "expr": "100 // 10",
+            "result": 10
+          },
+          {
+            "description": "total_posts",
+            "expr": "10 + 1",
+            "result": 11
+          },
+          {
+            "description": "verification",
+            "expr": "(11 - 1) * 10",
+            "result": 100
+          }
+        ],
+        "final_value": 11,
+        "final_answer": "11 posts",
+        "user_explanation": "Posts at 0,\u202f10,\u202f20,\u202f\u2026\u202f100\u202fm give 11 total posts."
+      },
+      "independent_solution": {
+        "brief_reasoning": "The fence is 100 metres long with posts every 10 metres, creating 10 intervals. Since there is a post at each end, the total number of posts is the number of intervals plus one (10 + 1).",
+        "final_value": 11,
+        "final_answer": "11 posts"
+      },
+      "critique": {
+        "approved": true,
+        "answers_the_question": true,
+        "consistent_with_steps": true,
+        "independent_answer_equivalent": true,
+        "issues": []
+      },
+      "checks": [
+        {
+          "check_name": "calculations_recomputed",
+          "passed": true,
+          "details": "All 3 calculations verified in Python"
+        },
+        {
+          "check_name": "answer_format_and_constraints",
+          "passed": true,
+          "details": "final_value 11 is a valid count"
+        },
+        {
+          "check_name": "answer_traceable_to_calculations",
+          "passed": true,
+          "details": "final_value comes from the calculations and matches the answer text"
+        },
+        {
+          "check_name": "explanation_is_concise",
+          "passed": true,
+          "details": "Short explanation with no raw chain-of-thought"
+        },
+        {
+          "check_name": "independent_resolve",
+          "passed": true,
+          "details": "Independent solver agrees (11 posts; compared in code)"
+        },
+        {
+          "check_name": "llm_verifier_review",
+          "passed": true,
+          "details": "Approved by verifier"
+        }
+      ],
+      "error": null,
+      "llm_calls": [
+        {
+          "role": "planner",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"restated_question\":\"How many fence posts are there on a 100\u2011metre fence with a post at each end and every 10 metres?\",\"quantities\":[\"fence length = 100 metres\",\"post spacing = 10 metres\",\"posts at both ends\"],\"assumptions\":[\"Posts are placed at positions 0\u202fm, 10\u202fm, \u2026, 100\u202fm inclusive\",\"Spacing divides the length exactly\"],\"ambiguities\":[],\"answer_type\":\"count\",\"steps\":[\"Set length = 100 and spacing = 10\",\"Compute intervals = length // spacing using integer division\",\"Compute total_posts = intervals + 1\",\"Check total_posts is a non\u2011negative integer and that (total_posts\u20111)*spacing equals length\"]}",
+          "hidden_reasoning": "We need to produce JSON with required fields.\n\nRestated question: total number of posts on a 100m fence with posts at each end and every 10m.\n\nQuantities: fence length 100 m, spacing 10 m, posts at each end.\n\nAssumptions: inclusive of both ends, spacing exactly 10m, posts placed at 0,10,...,100.\n\nAmbiguities: none.\n\nAnswer_type: count.\n\nSteps: compute number of intervals = length / spacing = 100/10 = 10 intervals. Number of posts = intervals + 1 = 11. Steps: parse length and spacing, compute intervals = length // spacing, compute posts = intervals + 1, verify posts count matches expectation (non-negative integer). Also check that spacing fits exactly.\n\nMake steps 3-7. Provide 4 steps.\n\nNow produce compact JSON.",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.14728458,
+            "prompt_tokens": 1239,
+            "prompt_time": 0.011034666,
+            "completion_tokens": 341,
+            "completion_time": 0.908135892,
+            "total_tokens": 1580,
+            "total_time": 0.919170558,
+            "prompt_tokens_details": {
+              "cached_tokens": 1024
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 179
+            }
+          }
+        },
+        {
+          "role": "executor",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"step_results\":[{\"step\":\"Set length = 100 and spacing = 10\",\"result\":\"length=100, spacing=10\"},{\"step\":\"Compute intervals = length // spacing using integer division\",\"result\":\"10\"},{\"step\":\"Compute total_posts = intervals + 1\",\"result\":\"11\"},{\"step\":\"Check total_posts is a non\u2011negative integer and that (total_posts\u20111)*spacing equals length\",\"result\":\"True\"}],\"calculations\":[{\"description\":\"intervals\",\"expr\":\"100 // 10\",\"result\":10},{\"description\":\"total_posts\",\"expr\":\"10 + 1\",\"result\":11},{\"description\":\"verification\",\"expr\":\"(11 - 1) * 10\",\"result\":100}],\"final_value\":11,\"final_answer\":\"11 posts\",\"user_explanation\":\"Posts at 0,\u202f10,\u202f20,\u202f\u2026\u202f100\u202fm give 11 total posts.\"}",
+          "hidden_reasoning": "We need to follow plan. Compute intervals = length // spacing = 100 // 10 = 10. total_posts = intervals + 1 = 11. Check (total_posts-1)*spacing = (11-1)*10 = 100 matches length.\n\nWe need to output JSON with keys: step_results (list of dicts step/result), calculations (list of dicts description, expr, result), final_value (integer), final_answer (string with units?), user_explanation.\n\nfinal_answer should be short answer with units: \"11 posts\". user_explanation: \"Posts at 0,10,...,100 m give 11 total.\"\n\nMake calculations: intervals expression \"100 // 10\" result 10. total_posts expression \"10 + 1\" result 11. Also check expression \"(11 - 1) * 10\" result 100.\n\nStep_results: each step with result.\n\nLet's craft.\n\nStep 1: \"Set length = 100 and spacing = 10\" result \"length=100, spacing=10\". Step2: \"Compute intervals = length // spacing using integer division\" result \"10\". Step3: \"Compute total_posts = intervals + 1\" result \"11\". Step4: \"Check total_posts is a non\u2011negative integer and that (total_posts\u20111)*spacing equals length\" result \"True\".\n\nNow calculations list.\n\nMake sure JSON compact (no spaces? but okay). Provide final_value as integer 11.\n\nfinal_answer: \"11 posts\". user_explanation: \"Posts at every 10\u202fm from 0 to 100\u202fm give 11 posts.\"\n\nReturn JSON.",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.147372492,
+            "prompt_tokens": 1658,
+            "prompt_time": 0.018759262,
+            "completion_tokens": 533,
+            "completion_time": 1.152158947,
+            "total_tokens": 2191,
+            "total_time": 1.1709182089999999,
+            "prompt_tokens_details": {
+              "cached_tokens": 1280
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 338
+            }
+          }
+        },
+        {
+          "role": "resolver",
+          "model": "qwen/qwen3.8-27b",
+          "raw_output": "{\"brief_reasoning\": \"The fence is 100 metres long with posts every 10 metres, creating 10 intervals. Since there is a post at each end, the total number of posts is the number of intervals plus one (10 + 1).\", \"final_value\": 11, \"final_answer\": \"11 posts\"}",
+          "hidden_reasoning": null,
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.045250123,
+            "prompt_tokens": 538,
+            "prompt_time": 0.055596653,
+            "completion_tokens": 76,
+            "completion_time": 0.200689368,
+            "total_tokens": 614,
+            "total_time": 0.256286021
+          }
+        },
+        {
+          "role": "critic",
+          "model": "openai/gpt-oss-120b",
+          "raw_output": "{\"approved\":true,\"answers_the_question\":true,\"consistent_with_steps\":true,\"independent_answer_equivalent\":true,\"issues\":[]}",
+          "hidden_reasoning": "We need to evaluate according to criteria.\n\nQuestion: \"A straight fence is 100 metres long with a post at each end and a post every 10 metres. How many posts are there?\" Answer should be count of posts. With posts at 0,10,...,100 inclusive => 11 posts. Proposed final answer: \"11 posts\". Steps consistent, recomputation matches. Independent solver same answer. User explanation matches. Assumptions reasonable. So all good.\n\nThus approved true, answers_the_question true, consistent_with_steps true, independent_answer_equivalent true, issues [].\n\nReturn compact JSON.",
+          "repaired": false,
+          "usage": {
+            "queue_time": 0.004858626,
+            "prompt_tokens": 1129,
+            "prompt_time": 0.048185451,
+            "completion_tokens": 163,
+            "completion_time": 0.34657403,
+            "total_tokens": 1292,
+            "total_time": 0.394759481,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 123
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
